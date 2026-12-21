@@ -3,31 +3,25 @@ import Link from "next/link";
 
 export function Brand({
   onDark = false,
-  showText = true,
 }: {
   onDark?: boolean;
-  showText?: boolean;
 }) {
   return (
     <Link
       href="/"
       aria-label="Sirkula, kembali ke Beranda"
-      className={`inline-flex min-h-11 items-center gap-2 rounded-full ${
-        showText ? "pr-2" : ""
-      } ${onDark ? "text-cream" : "text-forest"}`}
+      className={`inline-flex min-h-11 items-center rounded-full pr-1 ${
+        onDark ? "text-cream" : "text-forest"
+      }`}
     >
       <Image
-        src="/mascot/rubah-sapa.svg"
-        alt=""
-        width={36}
-        height={36}
-        className="h-9 w-9"
+        src={onDark ? "/logo-sirkula-light.png" : "/logo-sirkula.png"}
+        alt="Sirkula"
+        width={499}
+        height={160}
+        priority={!onDark}
+        className={onDark ? "h-9 w-auto sm:h-10" : "h-8 w-auto sm:h-9"}
       />
-      {showText ? (
-        <span className="font-sans text-xl font-semibold tracking-tight">
-          Sirkula
-        </span>
-      ) : null}
     </Link>
   );
 }
