@@ -143,8 +143,12 @@ export function GaleriClient({ tutorials }: { tutorials: Tutorial[] }) {
               >
                 <GlassPanel className="flex h-full flex-col overflow-hidden p-4 transition-transform duration-300 group-hover:-translate-y-1 sm:p-5">
                   <Image
-                    src={tutorial.steps[0]?.image_url || "/tutorials/plastik.svg"}
-                    alt={`Ilustrasi tutorial ${tutorial.title}`}
+                    src={
+                      tutorial.image_url ||
+                      tutorial.steps[0]?.image_url ||
+                      "/tutorials/pot-botol.jpg"
+                    }
+                    alt={`Foto referensi tutorial ${tutorial.title}`}
                     width={400}
                     height={260}
                     className="aspect-[400/260] w-full rounded-2xl object-cover"

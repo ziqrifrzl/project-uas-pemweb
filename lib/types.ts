@@ -42,6 +42,8 @@ export type Tutorial = {
   tools: string[];
   steps: TutorialStep[];
   tips: string | null;
+  image_url?: string | null;
+  source_note?: string | null;
 };
 
 export type ChatRole = "user" | "assistant";

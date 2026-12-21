@@ -103,18 +103,26 @@ export function TutorialDetail({ tutorial }: { tutorial: Tutorial }) {
               </ul>
             </div>
           </div>
-          <Image
-            src={
-              sortedSteps[0]?.image_url ||
-              `/tutorials/${tutorial.waste_type.toLowerCase()}.svg`
-            }
-            alt={`Ilustrasi ${tutorial.title}`}
-            width={400}
-            height={260}
-            priority
-            className="aspect-[400/260] w-full rounded-2xl object-cover"
-            sizes="(min-width: 768px) 40vw, 100vw"
-          />
+          <div>
+            <Image
+              src={
+                tutorial.image_url ||
+                sortedSteps[0]?.image_url ||
+                "/tutorials/pot-botol.jpg"
+              }
+              alt={`Foto referensi ${tutorial.title}`}
+              width={400}
+              height={260}
+              priority
+              className="aspect-[400/260] w-full rounded-2xl object-cover"
+              sizes="(min-width: 768px) 40vw, 100vw"
+            />
+            {tutorial.source_note ? (
+              <p className="mt-2 text-xs text-forest/65">
+                {tutorial.source_note}
+              </p>
+            ) : null}
+          </div>
         </div>
       </GlassPanel>
 
@@ -168,7 +176,7 @@ export function TutorialDetail({ tutorial }: { tutorial: Tutorial }) {
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
                     <Image
                       src={step.image_url}
-                      alt={`Ilustrasi langkah ${step.order}: ${tutorial.title}`}
+                      alt={`Foto langkah ${step.order}: ${tutorial.title}`}
                       width={400}
                       height={260}
                       className="aspect-[400/260] w-full rounded-2xl object-cover sm:w-56 sm:shrink-0"

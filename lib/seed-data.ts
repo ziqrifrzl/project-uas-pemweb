@@ -362,6 +362,9 @@ export const seedTutorials: Tutorial[] = [
     title: "Pot Tanaman dari Botol Plastik",
     waste_type: "Plastik",
     difficulty: "MUDAH",
+    image_url: "/tutorials/pot-botol.jpg",
+    source_note:
+      "Referensi foto: Instructables (Planters Made From Used Plastic Bottles & Self Watering Planter From a Plastic Bottle).",
     tools: [
       "Botol plastik ukuran 1,5 liter",
       "Gunting atau cutter",
@@ -372,22 +375,22 @@ export const seedTutorials: Tutorial[] = [
       {
         order: 1,
         text: "Cuci botol plastik hingga bersih, lalu keringkan.",
-        image_url: "/tutorials/plastik.svg",
+        image_url: "/tutorials/pot-botol-step2.jpg",
       },
       {
         order: 2,
         text: "Potong bagian atas botol dengan gunting atau cutter.",
-        image_url: "/tutorials/plastik.svg",
+        image_url: "/tutorials/pot-botol-step2.jpg",
       },
       {
         order: 3,
         text: "Buat beberapa lubang kecil di bagian bawah untuk drainase.",
-        image_url: "/tutorials/plastik.svg",
+        image_url: "/tutorials/pot-botol-step3.jpg",
       },
       {
         order: 4,
         text: "Isi dengan tanah, tanam bibit, lalu siram secukupnya.",
-        image_url: "/tutorials/plastik.svg",
+        image_url: "/tutorials/pot-botol-step4.jpg",
       },
     ],
     tips: "Gunakan sarung tangan saat memotong plastik agar aman dan permukaan potongan lebih rapi.",
@@ -397,27 +400,30 @@ export const seedTutorials: Tutorial[] = [
     title: "Tempat Pensil dari Kaleng Bekas",
     waste_type: "Logam",
     difficulty: "MUDAH",
+    image_url: "/tutorials/kaleng-pensil.jpg",
+    source_note:
+      "Referensi foto: Instructables (Rainbow Recycled Tin Can Pencil Holder).",
     tools: ["Kaleng bekas", "Kertas kado atau kain", "Lem", "Gunting"],
     steps: [
       {
         order: 1,
         text: "Bersihkan kaleng dan pastikan tidak ada bagian tajam yang menonjol.",
-        image_url: "/tutorials/logam.svg",
+        image_url: "/tutorials/kaleng-pensil-step1.jpg",
       },
       {
         order: 2,
         text: "Ukur kertas kado atau kain sesuai tinggi dan keliling kaleng.",
-        image_url: "/tutorials/logam.svg",
+        image_url: "/tutorials/kaleng-pensil-step1.jpg",
       },
       {
         order: 3,
         text: "Rekatkan lapisan hiasan pada permukaan kaleng.",
-        image_url: "/tutorials/logam.svg",
+        image_url: "/tutorials/kaleng-pensil-step2.jpg",
       },
       {
         order: 4,
         text: "Keringkan, lalu gunakan sebagai tempat alat tulis.",
-        image_url: "/tutorials/logam.svg",
+        image_url: "/tutorials/kaleng-pensil.jpg",
       },
     ],
     tips: "Tekan tepi kaleng yang tajam terlebih dahulu agar aman saat digunakan.",
@@ -427,27 +433,30 @@ export const seedTutorials: Tutorial[] = [
     title: "Kompos Sederhana dari Sisa Dapur",
     waste_type: "Organik",
     difficulty: "MUDAH",
+    image_url: "/tutorials/kompos.jpg",
+    source_note:
+      "Referensi foto: Flickr CC-BY (composing compost & Compost 06/08/2007).",
     tools: ["Wadah komposter berlubang", "Sisa sayur dan buah", "Tanah", "Daun kering"],
     steps: [
       {
         order: 1,
         text: "Siapkan wadah komposter dan beri lapisan tanah di bagian dasar.",
-        image_url: "/tutorials/organik.svg",
+        image_url: "/tutorials/kompos.jpg",
       },
       {
         order: 2,
         text: "Cacah sisa dapur menjadi bagian kecil, lalu masukkan ke wadah.",
-        image_url: "/tutorials/organik.svg",
+        image_url: "/tutorials/kompos.jpg",
       },
       {
         order: 3,
         text: "Tutup dengan daun kering dan aduk seminggu sekali.",
-        image_url: "/tutorials/organik.svg",
+        image_url: "/tutorials/kompos.jpg",
       },
       {
         order: 4,
         text: "Panen kompos setelah berwarna gelap dan berbau seperti tanah.",
-        image_url: "/tutorials/organik.svg",
+        image_url: "/tutorials/kompos-hasil.jpg",
       },
     ],
     tips: "Jaga campuran tidak terlalu basah. Tambahkan daun kering bila mulai berbau asam.",
@@ -457,32 +466,35 @@ export const seedTutorials: Tutorial[] = [
     title: "Dompet Mini dari Karton Susu",
     waste_type: "Kertas",
     difficulty: "SEDANG",
+    image_url: "/tutorials/dompet-karton.jpg",
+    source_note:
+      "Referensi foto: Instructables (Tetra Pak Wallet & Milk Carton Wallet).",
     tools: ["Karton susu bekas", "Gunting", "Lem", "Kain flanel", "Klip kecil"],
     steps: [
       {
         order: 1,
         text: "Cuci karton susu, buka lipatannya, lalu keringkan.",
-        image_url: "/tutorials/kertas.svg",
+        image_url: "/tutorials/dompet-karton-step1.jpg",
       },
       {
         order: 2,
         text: "Potong karton menjadi pola persegi panjang sesuai ukuran dompet.",
-        image_url: "/tutorials/kertas.svg",
+        image_url: "/tutorials/dompet-karton-step2.jpg",
       },
       {
         order: 3,
         text: "Lipat pola dan rekatkan sisi-sisinya hingga membentuk kantong.",
-        image_url: "/tutorials/kertas.svg",
+        image_url: "/tutorials/dompet-karton-step3.jpg",
       },
       {
         order: 4,
         text: "Tambahkan lapisan kain flanel sebagai penutup dan hiasan.",
-        image_url: "/tutorials/kertas.svg",
+        image_url: "/tutorials/dompet-karton-step4.jpg",
       },
       {
         order: 5,
         text: "Pasang klip kecil agar dompet dapat ditutup rapat.",
-        image_url: "/tutorials/kertas.svg",
+        image_url: "/tutorials/dompet-karton-hasil.jpg",
       },
     ],
     tips: "Gunakan lem yang kuat untuk bahan karton agar dompet lebih awet.",
@@ -492,27 +504,30 @@ export const seedTutorials: Tutorial[] = [
     title: "Tempat Lilin dari Gelas Kaca Bekas",
     waste_type: "Kaca",
     difficulty: "MUDAH",
+    image_url: "/tutorials/lilin-kaca.jpg",
+    source_note:
+      "Referensi foto: Instructables (Jar Candle With Strings & Mason Jar Candle).",
     tools: ["Gelas kaca bekas", "Lilin", "Sumbu lilin", "Pita atau tali rami"],
     steps: [
       {
         order: 1,
         text: "Cuci gelas kaca hingga bersih dan keringkan sempurna.",
-        image_url: "/tutorials/kaca.svg",
+        image_url: "/tutorials/lilin-kaca-step2.jpg",
       },
       {
         order: 2,
         text: "Letakkan sumbu di tengah gelas dan tempelkan ke dasar.",
-        image_url: "/tutorials/kaca.svg",
+        image_url: "/tutorials/lilin-kaca-step2.jpg",
       },
       {
         order: 3,
         text: "Lelehkan lilin, lalu tuang perlahan ke dalam gelas.",
-        image_url: "/tutorials/kaca.svg",
+        image_url: "/tutorials/lilin-kaca-step2.jpg",
       },
       {
         order: 4,
         text: "Diamkan hingga lilin mengeras, lalu hias dengan pita.",
-        image_url: "/tutorials/kaca.svg",
+        image_url: "/tutorials/lilin-kaca.jpg",
       },
     ],
     tips: "Letakkan gelas di permukaan tahan panas saat menuang lilin.",
@@ -522,27 +537,30 @@ export const seedTutorials: Tutorial[] = [
     title: "Wadah Alat Tulis dari Kardus Sepatu",
     waste_type: "Kertas",
     difficulty: "MUDAH",
+    image_url: "/tutorials/kardus-wadah.jpg",
+    source_note:
+      "Referensi foto: Flickr CC-BY-NC-ND & Instructables (Shoe Box Desktop Organizer).",
     tools: ["Kardus sepatu bekas", "Gunting", "Kain perca", "Lem"],
     steps: [
       {
         order: 1,
         text: "Potong bagian penutup kardus agar tersisa wadah terbuka.",
-        image_url: "/tutorials/kertas.svg",
+        image_url: "/tutorials/kardus-wadah-step1.jpg",
       },
       {
         order: 2,
         text: "Bungkus permukaan kardus dengan kain perca.",
-        image_url: "/tutorials/kertas.svg",
+        image_url: "/tutorials/kardus-wadah-step2.jpg",
       },
       {
         order: 3,
         text: "Lipat kain pada bagian dalam dan rekatkan dengan lem.",
-        image_url: "/tutorials/kertas.svg",
+        image_url: "/tutorials/kardus-wadah-step3.jpg",
       },
       {
         order: 4,
         text: "Isi dengan buku, alat tulis, atau perlengkapan meja lainnya.",
-        image_url: "/tutorials/kertas.svg",
+        image_url: "/tutorials/kardus-wadah.jpg",
       },
     ],
     tips: "Gunakan kardus yang masih kokoh agar wadah tidak mudah penyok.",
@@ -552,32 +570,34 @@ export const seedTutorials: Tutorial[] = [
     title: "Lampu Hias dari Botol Plastik",
     waste_type: "Plastik",
     difficulty: "SEDANG",
+    image_url: "/tutorials/lampu-botol.jpg",
+    source_note: "Referensi foto: Flickr CC-BY-NC-SA (_MG_9797 & _MG_9830r).",
     tools: ["Botol plastik bening", "Lampu LED", "Kabel", "Gunting", "Pita"],
     steps: [
       {
         order: 1,
         text: "Potong botol plastik menjadi beberapa bagian sesuai pola.",
-        image_url: "/tutorials/plastik.svg",
+        image_url: "/tutorials/lampu-botol-2.jpg",
       },
       {
         order: 2,
         text: "Rangkai bagian botol hingga membentuk tudung lampu.",
-        image_url: "/tutorials/plastik.svg",
+        image_url: "/tutorials/lampu-botol-2.jpg",
       },
       {
         order: 3,
         text: "Pasang lampu LED dan kabel dengan aman di tengah rangkaian.",
-        image_url: "/tutorials/plastik.svg",
+        image_url: "/tutorials/lampu-botol.jpg",
       },
       {
         order: 4,
         text: "Ikat bagian sambungan dengan pita agar rapi.",
-        image_url: "/tutorials/plastik.svg",
+        image_url: "/tutorials/lampu-botol-2.jpg",
       },
       {
         order: 5,
         text: "Uji lampu sebelum digantung di kamar atau teras.",
-        image_url: "/tutorials/plastik.svg",
+        image_url: "/tutorials/lampu-botol.jpg",
       },
     ],
     tips: "Gunakan lampu LED, bukan lampu pijar, agar plastik tidak meleleh karena panas.",
@@ -587,27 +607,30 @@ export const seedTutorials: Tutorial[] = [
     title: "Bingkai Foto dari Keyboard Bekas",
     waste_type: "Elektronik",
     difficulty: "SEDANG",
+    image_url: "/tutorials/bingkai-keyboard.jpg",
+    source_note:
+      "Referensi foto: Instructables (Keyboard Picture Frame) & Flickr CC-BY-NC-SA.",
     tools: ["Keyboard bekas", "Karton tebal", "Lem tembak", "Gunting", "Foto"],
     steps: [
       {
         order: 1,
         text: "Lepaskan tombol-tombol keyboard dan bersihkan permukaannya.",
-        image_url: "/tutorials/elektronik.svg",
+        image_url: "/tutorials/bingkai-keyboard-step1.jpg",
       },
       {
         order: 2,
         text: "Potong karton tebal menjadi bingkai foto sesuai ukuran.",
-        image_url: "/tutorials/elektronik.svg",
+        image_url: "/tutorials/bingkai-keyboard-step2.jpg",
       },
       {
         order: 3,
         text: "Tempelkan tombol keyboard mengelilingi bingkai sebagai hiasan.",
-        image_url: "/tutorials/elektronik.svg",
+        image_url: "/tutorials/bingkai-keyboard-step3.jpg",
       },
       {
         order: 4,
         text: "Pasang foto di bagian belakang dan tambahkan penyangga.",
-        image_url: "/tutorials/elektronik.svg",
+        image_url: "/tutorials/bingkai-keyboard.jpg",
       },
     ],
     tips: "Pastikan komponen elektronik sudah tidak terhubung ke listrik sebelum dibongkar.",
