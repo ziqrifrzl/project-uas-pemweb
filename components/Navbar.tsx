@@ -54,9 +54,10 @@ export function Navbar() {
           aria-label="Navigasi utama"
           className={`nav-bar glass-panel grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 sm:px-6 ${
             scrolled
-              ? "rounded-[2rem] border-forest/25"
-              : "rounded-none border-x-0 border-t-0 border-b border-forest/20"
+              ? "rounded-[1.6rem] border-[0.5px] border-forest/20"
+              : "rounded-none border-x-0 border-t-0 border-b-[0.5px] border-forest/15"
           }`}
+          style={{ backgroundColor: "rgba(234, 226, 210, 0.82)" }}
         >
           <div className="col-start-1 row-start-1 justify-self-start">
             <Brand />
@@ -114,7 +115,8 @@ export function Navbar() {
         {menuOpen ? (
           <div
             id="mobile-menu"
-            className="glass-panel absolute left-0 right-0 top-[calc(100%+0.5rem)] z-10 rounded-[1.5rem] border-forest/25 p-2 md:hidden"
+            className="glass-panel absolute left-0 right-0 top-[calc(100%+0.5rem)] z-10 rounded-[1.2rem] border-[0.5px] border-forest/20 p-2 md:hidden"
+            style={{ backgroundColor: "rgba(234, 226, 210, 0.94)" }}
           >
             <ul className="flex flex-col gap-1">
               {MAIN_NAV.map((item) => (

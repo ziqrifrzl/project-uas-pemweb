@@ -15,12 +15,16 @@ export function Brand({
       }`}
     >
       <Image
-        src={onDark ? "/logo-sirkula-light.png" : "/logo-sirkula.png"}
+        src="/logo-sirkula.png"
         alt="Sirkula"
-        width={499}
-        height={160}
+        width={869}
+        height={330}
         priority={!onDark}
-        className={onDark ? "h-9 w-auto sm:h-10" : "h-8 w-auto sm:h-9"}
+        className={
+          onDark
+            ? "h-9 w-auto brightness-0 invert sm:h-10"
+            : "h-8 w-auto sm:h-9"
+        }
       />
     </Link>
   );
