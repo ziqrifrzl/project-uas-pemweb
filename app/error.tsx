@@ -29,7 +29,7 @@ export default function GlobalError({
           height={120}
           className="mx-auto h-24 w-24 sm:h-28 sm:w-28"
         />
-        <h1 className="mt-4 font-sans text-2xl leading-tight text-forest sm:text-3xl">
+        <h1 className="mt-4 text-balance font-display text-3xl font-semibold leading-tight tracking-[-0.02em] text-forest sm:text-4xl">
           Ada kendala saat memuat halaman
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-forest/75">

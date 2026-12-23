@@ -1,0 +1,117 @@
+{
+  "skills": {
+    "design-everyday-things": {
+      "commit": "a060189f9381540537d899f44761ed08e5e7fa53",
+      "computedHash": "9f9c5244747d6a16c0fef27c960e96f436e4eedba17356783e905bcad2a9423f",
+      "installMode": "copy",
+      "skillPath": "design-everyday-things/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "design-md": {
+      "commit": "5f0a59a4b58fd4e1eac60b95447bfb8005412902",
+      "computedHash": "3ef3ec56d64fc9eb34851b24f13bbbbef4413b8a02897b72af724215580aea3d",
+      "installMode": "copy",
+      "skillPath": "plugins/stitch-utilities/skills/design-md/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "design-system": {
+      "commit": "96cb393334889490f551333ebbc0257852df712e",
+      "computedHash": "f7af73a2c90466a78b36fea94da7f1a85ce2543c0f12f2a8c84ea2e294820762",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/design-system/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "enhance-prompt": {
+      "commit": "5f0a59a4b58fd4e1eac60b95447bfb8005412902",
+      "computedHash": "db82ccce387dbe18310325d77e66d72f2d64948838dfb456103d558c58c62dbb",
+      "installMode": "copy",
+      "skillPath": "plugins/stitch-utilities/skills/enhance-prompt/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "impeccable": {
+      "commit": "3c761b60f7ef4c27c8254692b7138b63ff9a90df",
+      "computedHash": "f34f224228e2b70c9d32ea14a2ccf90363811e55936fe1f43e7b6d81b966023e",
+      "installMode": "copy",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
+    },
+    "microinteractions": {
+      "commit": "a060189f9381540537d899f44761ed08e5e7fa53",
+      "computedHash": "b700f050fe93f71f4588d0a8ec9992c5d7476128b16fcd011268f884010d6292",
+      "installMode": "copy",
+      "skillPath": "microinteractions/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "refactoring-ui": {
+      "commit": "a060189f9381540537d899f44761ed08e5e7fa53",
+      "computedHash": "d995183dd20c1685f8eda5bc6a9f537846354589026d64bc3aac80c2e7e8ce6b",
+      "installMode": "copy",
+      "skillPath": "refactoring-ui/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "steve-jobs-design-review": {
+      "commit": "a060189f9381540537d899f44761ed08e5e7fa53",
+      "computedHash": "f4ef378ab197156d6b9ecdd0d5a992dcf0711c31428c2ea777558fdff9a23187",
+      "installMode": "copy",
+      "skillPath": "steve-jobs-design-review/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "taste-copywriting": {
+      "commit": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+      "computedHash": "a28154560b68fb4e0c659df38eee0569394133d0bb15ab16b6d527a295ed11b0",
+      "installMode": "copy",
+      "skillPath": "skills/taste-copywriting/SKILL.md",
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github"
+    },
+    "taste-design": {
+      "commit": "5f0a59a4b58fd4e1eac60b95447bfb8005412902",
+      "computedHash": "d101901322826f194c39909ebd8e6e1826ef454f0cbcd434578f03f32c71e5dd",
+      "installMode": "copy",
+      "skillPath": "plugins/stitch-utilities/skills/taste-design/SKILL.md",
+      "source": "google-labs-code/stitch-skills",
+      "sourceType": "github"
+    },
+    "ui-styling": {
+      "commit": "96cb393334889490f551333ebbc0257852df712e",
+      "computedHash": "d22a868f280a7a72ac59b5254a5eea8564d74b754479190136a1fd0d06dada95",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/ui-styling/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "ui-ux-pro-max": {
+      "commit": "96cb393334889490f551333ebbc0257852df712e",
+      "computedHash": "1fe420a2f39603711026ddd37c2adb38675be03c77f8ec8afc249ad492413d04",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "ux-heuristics": {
+      "commit": "a060189f9381540537d899f44761ed08e5e7fa53",
+      "computedHash": "42bf5673212445b63ec0db611cfef58429946b9038b8ba9a6d4397d6161ff93c",
+      "installMode": "copy",
+      "skillPath": "ux-heuristics/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "web-typography": {
+      "commit": "a060189f9381540537d899f44761ed08e5e7fa53",
+      "computedHash": "dec11effdd7686fbbf0efda5e41ce2a5681a2f83b339bcec9ca41bf855b1841f",
+      "installMode": "copy",
+      "skillPath": "web-typography/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

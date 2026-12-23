@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AppIcon } from "@/components/ui/AppIcon";
 import { CategoryBadge } from "@/components/ui/CategoryBadge";
-import { GlassPanel } from "@/components/ui/GlassPanel";
 import { getArticleById } from "@/lib/data";
 
 type ArticlePageProps = {
@@ -35,56 +34,56 @@ export default async function ArtikelDetailPage({ params }: ArticlePageProps) {
     .filter(Boolean);
 
   return (
-    <div className="page-container pb-10 pt-6 sm:pb-14 sm:pt-8 md:pt-10">
-      <Link
-        href="/edukasi"
-        className="inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-sm font-semibold text-leaf transition-colors duration-300 hover:text-forest"
-      >
-        <AppIcon name="chevron-left" className="h-4 w-4" />
-        Kembali ke Edukasi
-      </Link>
+    <div className="pb-12 sm:pb-16">
+      <div className="page-container pt-6 sm:pt-8">
+        <Link
+          href="/edukasi"
+          className="inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-sm font-semibold text-leaf transition-colors duration-200 hover:text-forest"
+        >
+          <AppIcon name="chevron-left" className="h-4 w-4" />
+          Kembali ke Edukasi
+        </Link>
 
-      <GlassPanel className="mt-4 p-6 sm:p-10">
-        <CategoryBadge category={article.category} />
-        <h1 className="mt-3 max-w-3xl font-sans text-3xl leading-tight text-forest sm:text-4xl">
-          {article.title}
-        </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-forest/80">
-          {article.summary}
-        </p>
+        <div className="mt-5 max-w-3xl">
+          <CategoryBadge category={article.category} />
+          <h1 className="mt-4 text-balance font-display text-4xl font-bold leading-[1.05] tracking-[-0.035em] text-forest sm:text-5xl">
+            {article.title}
+          </h1>
+          <p className="mt-4 text-base leading-relaxed text-forest/75 sm:text-lg">
+            {article.summary}
+          </p>
+        </div>
+      </div>
 
-        {article.key_stat ? (
-          <div className="mt-6 flex items-start gap-3 rounded-2xl border border-forest/10 bg-cream/60 p-4">
-            <AppIcon
-              name="sparkles"
-              className="mt-0.5 h-5 w-5 shrink-0 text-leaf"
-            />
-            <div>
-              <p className="text-sm font-semibold leading-relaxed text-forest">
-                {article.key_stat}
-              </p>
-              {article.source_note ? (
-                <p className="mt-1 text-xs leading-relaxed text-forest/75">
-                  {article.source_note}
-                </p>
-              ) : null}
-            </div>
-          </div>
-        ) : null}
-      </GlassPanel>
-
-      <GlassPanel className="mt-4 p-6 sm:p-10">
-        <div className="max-w-3xl space-y-4 text-base leading-relaxed text-forest/85">
+      <div className="page-container mt-6 grid gap-8 sm:mt-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
+        <article className="max-w-3xl space-y-5 text-base leading-relaxed text-forest/85 sm:text-lg sm:leading-relaxed">
           {paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
-        </div>
-        {article.source_note ? (
-          <p className="mt-6 border-t border-forest/10 pt-4 text-xs leading-relaxed text-forest/75">
+        </article>
+
+        {article.key_stat ? (
+          <aside className="h-fit rounded-[1.5rem] bg-fox/15 p-6">
+            <AppIcon name="sparkles" className="h-5 w-5 text-fox-deep" />
+            <p className="mt-3 font-display text-2xl font-bold leading-snug tracking-[-0.02em] text-forest">
+              {article.key_stat}
+            </p>
+            {article.source_note ? (
+              <p className="mt-3 text-xs leading-relaxed text-forest/70">
+                {article.source_note}
+              </p>
+            ) : null}
+          </aside>
+        ) : null}
+      </div>
+
+      {article.source_note ? (
+        <div className="page-container mt-8">
+          <p className="max-w-3xl border-t border-forest/10 pt-4 text-xs leading-relaxed text-forest/70">
             Catatan sumber: {article.source_note}
           </p>
-        ) : null}
-      </GlassPanel>
+        </div>
+      ) : null}
     </div>
   );
 }

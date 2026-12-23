@@ -120,41 +120,64 @@ export function PetaClient({ locations }: { locations: WasteLocation[] }) {
     { value: "BANK_SAMPAH", label: "Bank Sampah" },
   ];
 
+  const tpsCount = locations.filter(
+    (location) => location.type === "TPS"
+  ).length;
+  const bankCount = locations.length - tpsCount;
+
   return (
-    <div className="pb-10 sm:pb-14">
-      <section className="page-container pt-6 sm:pt-8 md:pt-10">
-        <GlassPanel className="p-6 sm:p-8">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-leaf">
-                Peta
-              </p>
-              <h1 className="mt-2 font-sans text-3xl leading-tight text-forest sm:text-4xl md:text-5xl">
-                Temukan TPS dan bank sampah terdekat.
-              </h1>
-              <p className="mt-4 text-base leading-relaxed text-forest/80">
-                Izinkan akses lokasi untuk melihat urutan dari titik terdekat,
-                atau tetap gunakan area Jakarta sebagai titik awal. Ketuk lokasi
-                untuk melihat detail dan membuka rute.
-              </p>
+    <div className="pb-12 sm:pb-16">
+      <section className="page-container pt-6 sm:pt-8">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+          <div className="max-w-3xl">
+            <h1 className="text-balance font-display text-4xl font-bold leading-[1.04] tracking-[-0.035em] text-forest sm:text-5xl lg:text-6xl">
+              Temukan TPS dan bank sampah terdekat.
+            </h1>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-forest/75 sm:text-lg">
+              Izinkan akses lokasi untuk melihat urutan dari titik terdekat,
+              atau tetap gunakan area Jakarta sebagai titik awal. Ketuk lokasi
+              untuk melihat detail dan membuka rute.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-3 rounded-2xl bg-forest px-5 py-3 text-cream">
+                <span className="font-display text-3xl font-bold leading-none">
+                  {tpsCount}
+                </span>
+                <span className="text-xs font-medium leading-tight text-cream/75">
+                  TPS
+                  <br />
+                  contoh
+                </span>
+              </div>
+              <div className="flex items-center gap-3 rounded-2xl bg-leaf/10 px-5 py-3 text-forest">
+                <span className="font-display text-3xl font-bold leading-none">
+                  {bankCount}
+                </span>
+                <span className="text-xs font-medium leading-tight text-forest/75">
+                  Bank sampah
+                  <br />
+                  contoh
+                </span>
+              </div>
             </div>
-            <Image
-              src="/mascot/rubah-sapa.svg"
-              alt=""
-              width={112}
-              height={112}
-              className="hidden h-24 w-24 shrink-0 sm:block"
-            />
+            <p className="mt-4 inline-flex max-w-2xl items-start gap-2 rounded-2xl bg-fox/10 px-4 py-3 text-sm leading-relaxed text-[#8a4412]">
+              <AppIcon name="info" className="mt-0.5 h-4 w-4 shrink-0" />
+              Data lokasi pada versi ini masih berupa contoh. Ganti dengan data
+              riil sebelum demo atau penggunaan nyata.
+            </p>
           </div>
-          <p className="mt-4 inline-flex items-start gap-2 rounded-2xl bg-fox/10 px-3 py-2 text-xs leading-relaxed text-[#8a4412]">
-            <AppIcon name="info" className="mt-0.5 h-4 w-4 shrink-0" />
-            Data lokasi pada versi ini masih berupa contoh. Ganti dengan data
-            riil sebelum demo atau penggunaan nyata.
-          </p>
-        </GlassPanel>
+          <Image
+            src="/mascot/rubah-sapa.svg"
+            alt=""
+            width={160}
+            height={160}
+            priority
+            className="hidden h-32 w-32 justify-self-end lg:block xl:h-40 xl:w-40"
+          />
+        </div>
       </section>
 
-      <section className="page-container mt-6 sm:mt-8">
+      <section className="page-container mt-8 sm:mt-10">
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
           <div className="relative">
             <GlassPanel className="relative z-[1100] mb-3 p-4 sm:p-5 lg:absolute lg:left-4 lg:right-4 lg:top-4 lg:mb-0">
@@ -173,10 +196,10 @@ export function PetaClient({ locations }: { locations: WasteLocation[] }) {
                             type="button"
                             aria-pressed={active}
                             onClick={() => setTypeFilter(option.value)}
-                            className={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold transition-colors duration-300 ${
+                            className={`inline-flex min-h-11 items-center rounded-full px-4 text-sm font-semibold transition-colors duration-200 ${
                               active
                                 ? "bg-forest text-cream"
-                                : "border border-forest/10 bg-cream/70 text-forest/80 hover:bg-cream hover:text-forest"
+                                : "border border-forest/15 bg-white/60 text-forest/80 hover:bg-white hover:text-forest"
                             }`}
                           >
                             {option.label}
@@ -197,7 +220,7 @@ export function PetaClient({ locations }: { locations: WasteLocation[] }) {
                       id="filter-jenis-sampah"
                       value={wasteFilter}
                       onChange={(event) => setWasteFilter(event.target.value)}
-                      className="mt-1.5 min-h-11 w-full rounded-full border border-forest/10 bg-cream/70 px-4 text-sm text-forest focus:bg-white"
+                      className="mt-1.5 min-h-11 w-full rounded-full border border-forest/15 bg-white/70 px-4 text-sm text-forest focus:bg-white"
                     >
                       {wasteTypes.map((waste) => (
                         <option key={waste} value={waste}>
@@ -213,7 +236,7 @@ export function PetaClient({ locations }: { locations: WasteLocation[] }) {
                     type="button"
                     onClick={handleLocate}
                     disabled={geoStatus === "loading"}
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-fox-deep px-5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[#964514] disabled:cursor-wait disabled:opacity-70"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-fox-deep px-5 text-sm font-semibold text-white transition-[background-color,transform] duration-200 ease-out hover:bg-[#964514] active:translate-y-px disabled:cursor-wait disabled:opacity-70"
                   >
                     <AppIcon name="location-arrow" className="h-4 w-4" />
                     {geoStatus === "loading" ? "Mencari lokasi..." : "Lokasi Saya"}
@@ -222,7 +245,7 @@ export function PetaClient({ locations }: { locations: WasteLocation[] }) {
                     <button
                       type="button"
                       onClick={resetFilters}
-                      className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-forest/10 bg-cream/70 px-4 text-xs font-semibold text-forest transition-colors duration-300 hover:bg-cream"
+                      className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-forest/15 bg-white/60 px-4 text-xs font-semibold text-forest transition-colors duration-200 hover:bg-white"
                     >
                       <AppIcon name="refresh" className="h-3.5 w-3.5" />
                       Reset filter
@@ -245,7 +268,7 @@ export function PetaClient({ locations }: { locations: WasteLocation[] }) {
               </div>
             </GlassPanel>
 
-            <div className="relative h-[380px] overflow-hidden rounded-[1.75rem] border border-forest/10 shadow-[var(--glass-shadow)] sm:h-[460px] lg:h-[640px]">
+            <div className="relative h-[380px] overflow-hidden rounded-[1.75rem] border border-forest/12 shadow-[var(--glass-shadow)] sm:h-[460px] lg:h-[640px]">
               <MapView
                 locations={filteredLocations}
                 selectedId={selectedId}
@@ -258,14 +281,16 @@ export function PetaClient({ locations }: { locations: WasteLocation[] }) {
           <GlassPanel className="flex flex-col p-4 sm:p-5 lg:max-h-[640px]">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <h2 className="font-sans text-xl text-forest">Lokasi terdekat</h2>
+                <h2 className="font-display text-2xl font-semibold tracking-[-0.02em] text-forest">
+                  Lokasi terdekat
+                </h2>
                 <p className="mt-0.5 text-xs text-forest/75">
                   {userLocation
                     ? "Diurutkan dari lokasi kamu."
                     : "Diurutkan dari pusat Jakarta (default)."}
                 </p>
               </div>
-              <span className="shrink-0 rounded-full bg-cream/70 px-3 py-1 text-xs font-medium text-forest/70">
+              <span className="shrink-0 rounded-full bg-forest/[0.08] px-3 py-1 text-xs font-semibold text-forest/75">
                 {filteredLocations.length} lokasi
               </span>
             </div>
@@ -280,10 +305,10 @@ export function PetaClient({ locations }: { locations: WasteLocation[] }) {
                   return (
                     <article
                       key={location.id}
-                      className={`rounded-2xl border p-4 transition-colors duration-300 ${
+                      className={`rounded-2xl border p-4 transition-colors duration-200 ${
                         selected
-                          ? "border-leaf/50 bg-leaf/10"
-                          : "border-forest/10 bg-cream/50"
+                          ? "border-leaf/40 bg-leaf/10"
+                          : "border-forest/12 bg-cream/50"
                       }`}
                     >
                       <button
@@ -304,7 +329,7 @@ export function PetaClient({ locations }: { locations: WasteLocation[] }) {
                             {formatDistance(location.distanceKm)}
                           </span>
                         </div>
-                        <h3 className="mt-2 font-sans text-lg leading-snug text-forest">
+                        <h3 className="mt-2 font-display text-xl font-semibold leading-snug tracking-[-0.02em] text-forest">
                           {location.name}
                         </h3>
                         <p className="mt-1 text-sm leading-relaxed text-forest/75">
@@ -363,7 +388,7 @@ export function PetaClient({ locations }: { locations: WasteLocation[] }) {
                           href={routeUrl(location)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-fox-deep px-4 text-xs font-semibold text-white transition-colors duration-300 hover:bg-[#964514]"
+                          className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-fox-deep px-4 text-xs font-semibold text-white transition-[background-color,transform] duration-200 ease-out hover:bg-[#964514] active:translate-y-px"
                         >
                           <AppIcon name="route" className="h-3.5 w-3.5" />
                           Buka rute

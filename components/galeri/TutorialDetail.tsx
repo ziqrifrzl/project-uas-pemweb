@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { AppIcon } from "@/components/ui/AppIcon";
 import { GlassPanel } from "@/components/ui/GlassPanel";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { useTutorialProgress } from "@/hooks/use-tutorial-progress";
 import type { Tutorial } from "@/lib/data/types";
 
@@ -15,12 +16,15 @@ export function TutorialDetail({ tutorial }: { tutorial: Tutorial }) {
   const sortedSteps = [...tutorial.steps].sort((a, b) => a.order - b.order);
   const isComplete =
     sortedSteps.length > 0 && completedSteps.length === sortedSteps.length;
+  const progressPercent = sortedSteps.length
+    ? Math.round((completedSteps.length / sortedSteps.length) * 100)
+    : 0;
 
   return (
-    <div className="page-container pb-10 pt-6 sm:pb-14 sm:pt-8 md:pt-10">
+    <div className="page-container pb-12 pt-6 sm:pb-16 sm:pt-8">
       <Link
         href="/galeri"
-        className="inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-sm font-semibold text-leaf transition-colors duration-300 hover:text-forest"
+        className="inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-sm font-semibold text-leaf transition-colors duration-200 hover:text-forest"
       >
         <AppIcon name="chevron-left" className="h-4 w-4" />
         Kembali ke Galeri
@@ -30,21 +34,21 @@ export function TutorialDetail({ tutorial }: { tutorial: Tutorial }) {
         <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] md:items-center">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex rounded-full bg-leaf/15 px-3 py-1 text-xs font-semibold text-leaf">
+              <span className="inline-flex rounded-full bg-leaf/10 px-3 py-1 text-xs font-semibold text-leaf">
                 {tutorial.waste_type}
               </span>
               <span
                 className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
                   tutorial.difficulty === "MUDAH"
-                    ? "bg-sage/30 text-forest"
-                    : "bg-fox/15 text-[#8a4412]"
+                    ? "bg-sage/35 text-forest"
+                    : "bg-fox/15 text-fox-deep"
                 }`}
               >
                 Tingkat kesulitan:{" "}
                 {tutorial.difficulty === "MUDAH" ? "Mudah" : "Sedang"}
               </span>
             </div>
-            <h1 className="mt-3 font-sans text-3xl leading-tight text-forest sm:text-4xl">
+            <h1 className="mt-3 text-balance font-display text-3xl font-semibold leading-[1.03] tracking-[-0.03em] text-forest sm:text-4xl">
               {tutorial.title}
             </h1>
             <div className="mt-5">
@@ -76,7 +80,7 @@ export function TutorialDetail({ tutorial }: { tutorial: Tutorial }) {
               width={400}
               height={260}
               priority
-              className="aspect-[400/260] w-full rounded-2xl object-cover"
+              className="aspect-[4/3] w-full rounded-[1.5rem] object-cover"
               sizes="(min-width: 768px) 40vw, 100vw"
             />
             {tutorial.source_note ? (
@@ -88,38 +92,45 @@ export function TutorialDetail({ tutorial }: { tutorial: Tutorial }) {
         </div>
       </GlassPanel>
 
-      <section className="mt-6" aria-labelledby="langkah-heading">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-leaf">
-              Tutorial
-            </p>
-            <h2
-              id="langkah-heading"
-              className="mt-1 font-sans text-2xl text-forest sm:text-3xl"
-            >
-              Langkah demi langkah
-            </h2>
-          </div>
-          <div className="flex items-center gap-3">
-            <p className="text-sm font-medium text-forest/75" aria-live="polite">
-              {completedSteps.length} dari {sortedSteps.length} langkah selesai
-            </p>
-            {completedSteps.length > 0 ? (
-              <button
-                type="button"
-                onClick={resetProgress}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-forest/10 bg-cream/70 px-4 text-xs font-semibold text-forest transition-colors duration-300 hover:bg-cream"
-              >
-                <AppIcon name="refresh" className="h-3.5 w-3.5" />
-                Ulangi
-              </button>
-            ) : null}
-          </div>
+      <section className="mt-8" aria-labelledby="langkah-heading">
+        <SectionHeading
+          id="langkah-heading"
+          title="Langkah demi langkah"
+          action={
+            <div className="flex items-center gap-3">
+              <p className="text-sm font-medium text-forest/75" aria-live="polite">
+                {completedSteps.length} dari {sortedSteps.length} langkah selesai
+              </p>
+              {completedSteps.length > 0 ? (
+                <button
+                  type="button"
+                  onClick={resetProgress}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-forest/15 bg-white/60 px-4 text-xs font-semibold text-forest transition-colors duration-200 hover:bg-white"
+                >
+                  <AppIcon name="refresh" className="h-3.5 w-3.5" />
+                  Ulangi
+                </button>
+              ) : null}
+            </div>
+          }
+        />
+
+        <div
+          className="mt-4 h-2 w-full overflow-hidden rounded-full bg-forest/10"
+          role="progressbar"
+          aria-label="Progres langkah tutorial"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={progressPercent}
+        >
+          <div
+            className="h-full rounded-full bg-leaf transition-[width] duration-500 ease-out"
+            style={{ width: `${progressPercent}%` }}
+          />
         </div>
 
         {isComplete ? (
-          <div className="mt-4 flex items-center gap-3 rounded-2xl border border-leaf/25 bg-leaf/15 px-4 py-3 text-sm font-medium text-forest">
+          <div className="mt-4 flex items-center gap-3 rounded-2xl border border-leaf/25 bg-leaf/10 px-4 py-3 text-sm font-medium text-forest">
             <AppIcon name="check" className="h-5 w-5 text-leaf" />
             Semua langkah selesai. Bagus, karyamu sudah jadi.
           </div>
@@ -132,7 +143,7 @@ export function TutorialDetail({ tutorial }: { tutorial: Tutorial }) {
               <li key={step.order}>
                 <GlassPanel
                   className={`p-4 transition-colors duration-300 sm:p-5 ${
-                    done ? "bg-leaf/20" : ""
+                    done ? "bg-leaf/10" : ""
                   }`}
                 >
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -141,15 +152,15 @@ export function TutorialDetail({ tutorial }: { tutorial: Tutorial }) {
                       alt={`Foto langkah ${step.order}: ${tutorial.title}`}
                       width={400}
                       height={260}
-                      className="aspect-[400/260] w-full rounded-2xl object-cover sm:w-56 sm:shrink-0"
+                      className="aspect-[4/3] w-full rounded-[1.25rem] object-cover sm:w-56 sm:shrink-0"
                       sizes="(min-width: 640px) 224px, 100vw"
                     />
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
-                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-forest text-sm font-semibold text-cream">
+                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-forest font-display text-sm font-semibold text-cream">
                           {step.order}
                         </span>
-                        <span className="text-xs font-semibold uppercase tracking-[0.18em] text-leaf">
+                        <span className="text-xs font-semibold uppercase tracking-[0.16em] text-leaf">
                           Langkah {step.order}
                         </span>
                       </div>
@@ -160,10 +171,10 @@ export function TutorialDetail({ tutorial }: { tutorial: Tutorial }) {
                         type="button"
                         onClick={() => toggleStep(step.order)}
                         aria-pressed={done}
-                        className={`mt-3 inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors duration-300 ${
+                        className={`mt-3 inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-[background-color,transform] duration-200 ease-out active:translate-y-px ${
                           done
                             ? "bg-forest text-cream"
-                            : "border border-forest/15 bg-cream/70 text-forest hover:bg-cream"
+                            : "border border-forest/15 bg-white/60 text-forest hover:bg-white"
                         }`}
                       >
                         <span
@@ -173,7 +184,9 @@ export function TutorialDetail({ tutorial }: { tutorial: Tutorial }) {
                               : "border-forest/30"
                           }`}
                         >
-                          {done ? <AppIcon name="check" className="h-3 w-3" /> : null}
+                          {done ? (
+                            <AppIcon name="check" className="h-3 w-3" />
+                          ) : null}
                         </span>
                         {done ? "Selesai" : "Tandai selesai"}
                       </button>
@@ -187,7 +200,7 @@ export function TutorialDetail({ tutorial }: { tutorial: Tutorial }) {
       </section>
 
       {tutorial.tips ? (
-        <GlassPanel className="mt-6 p-5 sm:p-6">
+        <GlassPanel className="mt-8 p-5 sm:p-6">
           <div className="flex items-start gap-4">
             <Image
               src="/mascot/rubah-sapa.svg"
@@ -197,7 +210,7 @@ export function TutorialDetail({ tutorial }: { tutorial: Tutorial }) {
               className="h-14 w-14 shrink-0"
             />
             <div>
-              <h2 className="flex items-center gap-2 font-sans text-xl text-forest">
+              <h2 className="flex items-center gap-2 font-display text-xl font-semibold text-forest">
                 <AppIcon name="lightbulb" className="h-5 w-5 text-fox" />
                 Tips dari Sirkula
               </h2>

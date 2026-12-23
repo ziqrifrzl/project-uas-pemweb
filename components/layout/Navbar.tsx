@@ -66,10 +66,14 @@ export function Navbar() {
           aria-label="Navigasi utama"
           className={`nav-bar glass-panel grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 sm:px-6 ${
             scrolled
-              ? "rounded-[1.6rem] border-[0.5px] border-forest/20"
-              : "rounded-none border-x-0 border-t-0 border-b-[0.5px] border-forest/15"
+              ? "rounded-full border border-forest/15 shadow-[0_18px_36px_-26px_rgba(23,58,42,0.5)]"
+              : "rounded-none border-x-0 border-t-0 border-b border-forest/12"
           }`}
-          style={{ backgroundColor: "rgba(234, 226, 210, 0.82)" }}
+          style={{
+            backgroundColor: scrolled
+              ? "rgba(255, 253, 247, 0.94)"
+              : "rgba(244, 238, 223, 0.92)",
+          }}
         >
           <div className="col-start-1 row-start-1 justify-self-start">
             <Brand />
@@ -80,7 +84,7 @@ export function Navbar() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="inline-flex min-h-11 items-center rounded-full px-3 text-[13px] font-bold text-forest transition-colors duration-300 hover:text-fox xl:px-4 xl:text-sm"
+                  className="inline-flex min-h-11 items-center rounded-full px-3 text-[13px] font-semibold text-forest transition-colors duration-200 hover:bg-forest/5 hover:text-fox-deep xl:px-4 xl:text-sm"
                 >
                   {item.label}
                 </Link>
@@ -93,7 +97,7 @@ export function Navbar() {
               showAccount ? (
                 <Link
                   href="/akun"
-                  className="hidden min-h-11 items-center gap-2 rounded-full border border-forest/15 bg-white/60 pl-1.5 pr-4 text-sm font-bold text-forest transition-colors duration-300 hover:border-fox hover:text-fox md:inline-flex"
+                  className="hidden min-h-11 items-center gap-2 rounded-full border border-forest/15 bg-white/70 pl-1.5 pr-4 text-sm font-semibold text-forest transition-colors duration-200 hover:border-fox/60 hover:text-fox-deep md:inline-flex"
                 >
                   <span
                     aria-hidden="true"
@@ -106,7 +110,7 @@ export function Navbar() {
               ) : (
                 <Link
                   href="/masuk"
-                  className="hidden min-h-11 items-center rounded-full bg-forest px-5 text-sm font-bold text-cream transition-colors duration-300 hover:bg-leaf md:inline-flex"
+                  className="hidden min-h-11 items-center rounded-full bg-forest px-5 text-sm font-semibold text-cream transition-colors duration-200 hover:bg-leaf md:inline-flex"
                 >
                   Masuk
                 </Link>
@@ -119,7 +123,7 @@ export function Navbar() {
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-forest transition-colors duration-300 hover:text-fox md:hidden"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-forest transition-colors duration-200 hover:text-fox-deep md:hidden"
             >
               {menuOpen ? (
                 <svg
@@ -153,8 +157,8 @@ export function Navbar() {
         {menuOpen ? (
           <div
             id="mobile-menu"
-            className="glass-panel absolute left-0 right-0 top-[calc(100%+0.5rem)] z-10 rounded-[1.2rem] border-[0.5px] border-forest/20 p-2 md:hidden"
-            style={{ backgroundColor: "rgba(234, 226, 210, 0.94)" }}
+            className="glass-panel absolute left-0 right-0 top-[calc(100%+0.5rem)] z-10 rounded-[1.5rem] border border-forest/15 p-2 shadow-[0_24px_48px_-28px_rgba(23,58,42,0.45)] md:hidden"
+            style={{ backgroundColor: "rgba(255, 253, 247, 0.97)" }}
           >
             <ul className="flex flex-col gap-1">
               {MAIN_NAV.map((item) => (
@@ -162,7 +166,7 @@ export function Navbar() {
                   <Link
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
-                    className="flex min-h-12 items-center rounded-2xl px-4 text-sm font-bold text-forest transition-colors duration-300 hover:text-fox"
+                    className="flex min-h-12 items-center rounded-2xl px-4 text-sm font-semibold text-forest transition-colors duration-200 hover:bg-forest/5 hover:text-fox-deep"
                   >
                     {item.label}
                   </Link>
@@ -176,7 +180,7 @@ export function Navbar() {
                   <Link
                     href="/akun"
                     onClick={() => setMenuOpen(false)}
-                    className="flex min-h-12 items-center gap-3 rounded-2xl px-4 text-sm font-bold text-forest transition-colors duration-300 hover:text-fox"
+                    className="flex min-h-12 items-center gap-3 rounded-2xl px-4 text-sm font-semibold text-forest transition-colors duration-200 hover:bg-forest/5 hover:text-fox-deep"
                   >
                     <span
                       aria-hidden="true"
@@ -191,7 +195,7 @@ export function Navbar() {
                   <button
                     type="button"
                     onClick={handleSignOut}
-                    className="flex min-h-12 items-center rounded-2xl px-4 text-left text-sm font-bold text-forest transition-colors duration-300 hover:text-fox"
+                    className="flex min-h-12 items-center rounded-2xl px-4 text-left text-sm font-semibold text-forest transition-colors duration-200 hover:bg-forest/5 hover:text-fox-deep"
                   >
                     Keluar
                   </button>
@@ -201,14 +205,14 @@ export function Navbar() {
                   <Link
                     href="/masuk"
                     onClick={() => setMenuOpen(false)}
-                    className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-forest px-4 text-sm font-bold text-cream transition-colors duration-300 hover:bg-leaf"
+                    className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full bg-forest px-4 text-sm font-semibold text-cream transition-colors duration-200 hover:bg-leaf"
                   >
                     Masuk
                   </Link>
                   <Link
                     href="/daftar"
                     onClick={() => setMenuOpen(false)}
-                    className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full border border-forest/15 bg-white/60 px-4 text-sm font-bold text-forest transition-colors duration-300 hover:border-fox hover:text-fox"
+                    className="inline-flex min-h-12 flex-1 items-center justify-center rounded-full border border-forest/15 bg-white/70 px-4 text-sm font-semibold text-forest transition-colors duration-200 hover:border-fox/60 hover:text-fox-deep"
                   >
                     Daftar
                   </Link>
