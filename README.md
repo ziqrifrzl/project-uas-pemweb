@@ -133,7 +133,7 @@ Jika `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_ANON_KEY` diisi, halam
 4. Salin Project URL dan anon key ke `.env.local`.
 5. Restart development server.
 
-Skema memakai Row Level Security dengan satu policy `SELECT` untuk role `anon` pada tabel `locations`, `articles`, dan `tutorials`. Untuk fitur akun, tabel `tutorial_progress` dan `chat_messages` hanya bisa diakses pemiliknya (role `authenticated`, `auth.uid() = user_id`).
+Skema memakai Row Level Security dengan satu policy `SELECT` untuk role `anon` pada tabel `locations`, `articles`, dan `tutorials`. Untuk fitur akun, tabel `profiles`, `tutorial_progress`, dan `chat_messages` hanya bisa diakses pemiliknya (role `authenticated`, `auth.uid() = user_id`). Profil user dibuat otomatis oleh trigger `on_auth_user_created` saat pendaftaran.
 
 ### Mengaktifkan Login
 

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 import { useAuth } from "./AuthProvider";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
@@ -14,13 +14,23 @@ const AUTH_ERROR_MESSAGES: Record<string, string> = {
   "User already registered": "Email ini sudah terdaftar. Silakan masuk.",
   "Password should be at least 6 characters":
     "Kata sandi minimal 6 karakter.",
+  "Email rate limit exceeded":
+    "Terlalu banyak email dikirim dalam waktu singkat. Tunggu beberapa menit, atau matikan Confirm email di Supabase untuk demo.",
+  "Error sending confirmation email":
+    "Email konfirmasi gagal dikirim. Cek pengaturan SMTP/Confirm email di Supabase.",
 };
 
 function translateAuthError(message: string): string {
-  return (
-    AUTH_ERROR_MESSAGES[message] ??
-    "Terjadi kendala saat memproses permintaan. Coba lagi."
-  );
+  const mapped = AUTH_ERROR_MESSAGES[message];
+  if (mapped) {
+    return mapped;
+  }
+
+  if (/rate limit|security purposes|only request this after/i.test(message)) {
+    return "Terlalu banyak percobaan dalam waktu singkat. Tunggu beberapa menit lalu coba lagi.";
+  }
+
+  return `Terjadi kendala saat memproses permintaan (${message}). Coba lagi.`;
 }
 
 export function AuthForm({ mode }: { mode: "masuk" | "daftar" }) {
@@ -33,9 +43,10 @@ export function AuthForm({ mode }: { mode: "masuk" | "daftar" }) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const skipAuthRedirectRef = useRef(false);
 
   useEffect(() => {
-    if (!loading && user) {
+    if (!loading && user && !skipAuthRedirectRef.current) {
       router.replace("/akun");
     }
   }, [loading, user, router]);
@@ -62,6 +73,7 @@ export function AuthForm({ mode }: { mode: "masuk" | "daftar" }) {
 
     try {
       if (isRegister) {
+        skipAuthRedirectRef.current = true;
         const { data, error: signUpError } = await supabase.auth.signUp({
           email: email.trim(),
           password,
@@ -71,18 +83,20 @@ export function AuthForm({ mode }: { mode: "masuk" | "daftar" }) {
         });
 
         if (signUpError) {
+          skipAuthRedirectRef.current = false;
           setError(translateAuthError(signUpError.message));
           return;
         }
 
         if (data.session) {
-          router.replace("/akun");
-          router.refresh();
-          return;
+          await supabase.auth.signOut();
         }
+        skipAuthRedirectRef.current = false;
 
         setNotice(
-          "Pendaftaran berhasil. Cek email kamu untuk tautan konfirmasi, lalu masuk."
+          data.session
+            ? "Pendaftaran berhasil. Silakan masuk dengan akun yang baru dibuat."
+            : "Pendaftaran berhasil. Cek email kamu untuk tautan konfirmasi, lalu masuk."
         );
         setPassword("");
         setConfirmPassword("");
