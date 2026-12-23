@@ -3,8 +3,7 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { AuthProvider } from "@/components/auth/AuthProvider";
-import { Footer } from "@/components/layout/Footer";
-import { Navbar } from "@/components/layout/Navbar";
+import { AppFrame } from "@/components/layout/AppFrame";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta-sans",
@@ -35,13 +34,7 @@ export default function RootLayout({
           Lewati ke konten utama
         </a>
         <AuthProvider>
-          <div className="relative flex min-h-dvh flex-col">
-            <Navbar />
-            <main id="konten" className="flex-1">
-              {children}
-            </main>
-            <Footer />
-          </div>
+          <AppFrame>{children}</AppFrame>
         </AuthProvider>
       </body>
     </html>
