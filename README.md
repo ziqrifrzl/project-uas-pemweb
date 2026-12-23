@@ -119,6 +119,7 @@ npm run start   # menjalankan hasil build produksi
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Anon key Supabase (aman untuk frontend) |
 | `LLM_API_KEY` | API key LLM untuk chatbot (hanya server) |
 | `LLM_MODEL` | Nama model LLM untuk chatbot (hanya server) |
+| `LLM_API_BASE` | Opsional, base URL endpoint OpenAI-compatible lain seperti OpenRouter (`https://openrouter.ai/api/v1`) atau Groq (`https://api.groq.com/openai/v1`) |
 
 Jangan pernah menaruh `service_role` key Supabase atau API key LLM di kode frontend maupun commit ke Git.
 
@@ -153,7 +154,7 @@ Endpoint `POST /api/chat` menerima body:
 
 dan mengembalikan `{ "reply": "..." }`. Riwayat dibatasi 10 pesan terakhir dan tiap pesan maksimal 500 karakter.
 
-- Jika `LLM_API_KEY` dan `LLM_MODEL` diisi, server memanggil endpoint OpenAI-compatible (`api.openai.com`; otomatis memakai endpoint OpenAI-compatible Gemini jika nama model diawali `gemini`).
+- Jika `LLM_API_KEY` dan `LLM_MODEL` diisi, server memanggil endpoint OpenAI-compatible (`api.openai.com`; otomatis memakai endpoint OpenAI-compatible Gemini jika nama model diawali `gemini`). Set `LLM_API_BASE` untuk provider lain yang OpenAI-compatible, seperti OpenRouter atau Groq.
 - Jika key belum diisi atau panggilan LLM gagal, server memakai jawaban lokal berbasis aturan agar chatbot tetap bisa didemokan.
 - API key hanya dipakai di server Route Handler dan tidak pernah dikirim ke browser.
 

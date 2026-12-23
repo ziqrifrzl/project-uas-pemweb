@@ -124,10 +124,14 @@ export function useChatHistory() {
         return;
       }
 
-      const next = [...localMessages, message].slice(-MAX_STORED_MESSAGES);
-      setMessagesRaw(JSON.stringify(next));
+      setMessagesRaw((current) => {
+        const next = [...parseMessages(current), message].slice(
+          -MAX_STORED_MESSAGES
+        );
+        return JSON.stringify(next);
+      });
     },
-    [user, localMessages, setMessagesRaw]
+    [user, setMessagesRaw]
   );
 
   const clearHistory = useCallback(() => {

@@ -45,10 +45,14 @@ function readValue(key: string, fallback: string): string {
   }
 }
 
+export type LocalStorageStringUpdater =
+  | string
+  | ((previous: string) => string);
+
 export function useLocalStorageString(
   key: string,
   fallback: string
-): readonly [string, (next: string) => void] {
+): readonly [string, (next: LocalStorageStringUpdater) => void] {
   const subscribeKey = useCallback(
     (listener: Listener) => subscribe(key, listener),
     [key]
@@ -63,15 +67,17 @@ export function useLocalStorageString(
   );
 
   const setValue = useCallback(
-    (next: string) => {
+    (next: LocalStorageStringUpdater) => {
+      const resolved =
+        typeof next === "function" ? next(readValue(key, fallback)) : next;
       try {
-        window.localStorage.setItem(key, next);
+        window.localStorage.setItem(key, resolved);
       } catch {
         // localStorage tidak tersedia; panggilan tetap memberi tahu komponen.
       }
       emit(key);
     },
-    [key]
+    [key, fallback]
   );
 
   return [value, setValue] as const;

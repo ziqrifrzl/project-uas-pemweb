@@ -37,6 +37,11 @@ function normalizeMessages(rawMessages: unknown[]): ChatMessage[] {
 }
 
 function getLlmEndpoint(model: string): string {
+  const apiBase = process.env.LLM_API_BASE?.trim();
+  if (apiBase) {
+    return `${apiBase.replace(/\/+$/, "")}/chat/completions`;
+  }
+
   if (/^gemini/i.test(model)) {
     return "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions";
   }
@@ -44,8 +49,8 @@ function getLlmEndpoint(model: string): string {
 }
 
 async function requestLlmReply(messages: ChatMessage[]): Promise<string | null> {
-  const apiKey = process.env.LLM_API_KEY;
-  const model = process.env.LLM_MODEL;
+  const apiKey = process.env.LLM_API_KEY?.trim();
+  const model = process.env.LLM_MODEL?.trim();
 
   if (!apiKey || !model) {
     return null;
