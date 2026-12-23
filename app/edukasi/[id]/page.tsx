@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AppIcon } from "@/components/AppIcon";
-import { CategoryBadge } from "@/components/CategoryBadge";
-import { GlassPanel } from "@/components/GlassPanel";
+import { AppIcon } from "@/components/ui/AppIcon";
+import { CategoryBadge } from "@/components/ui/CategoryBadge";
+import { GlassPanel } from "@/components/ui/GlassPanel";
 import { getArticleById } from "@/lib/data";
 
 type ArticlePageProps = {

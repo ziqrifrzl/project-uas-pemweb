@@ -3,10 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { AppIcon } from "@/components/AppIcon";
-import { CategoryBadge, getCategoryLabel } from "@/components/CategoryBadge";
-import { GlassPanel } from "@/components/GlassPanel";
-import type { Article, ArticleCategory } from "@/lib/types";
+import { AppIcon } from "@/components/ui/AppIcon";
+import { CategoryBadge, getCategoryLabel } from "@/components/ui/CategoryBadge";
+import { GlassPanel } from "@/components/ui/GlassPanel";
+import type { Article, ArticleCategory } from "@/lib/data/types";
 import { WasteCalculator } from "./WasteCalculator";
 
 type CategoryFilter = "SEMUA" | ArticleCategory;

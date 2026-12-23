@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MAIN_NAV } from "@/lib/navigation";
+import { MAIN_NAV } from "@/lib/config/navigation";
 import { Brand } from "./Brand";
 
 const FOOTER_NAV = [

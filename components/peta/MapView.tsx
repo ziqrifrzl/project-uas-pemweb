@@ -3,7 +3,7 @@
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { useEffect, useRef } from "react";
-import type { WasteLocation } from "@/lib/types";
+import type { WasteLocation } from "@/lib/data/types";
 
 export type MapViewProps = {
   locations: WasteLocation[];

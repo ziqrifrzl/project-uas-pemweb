@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { AppIcon } from "@/components/AppIcon";
-import { GlassPanel } from "@/components/GlassPanel";
+import { AppIcon } from "@/components/ui/AppIcon";
+import { GlassPanel } from "@/components/ui/GlassPanel";
 
 export default function NotFound() {
   return (

@@ -3,10 +3,10 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import { AppIcon } from "@/components/AppIcon";
-import { GlassPanel } from "@/components/GlassPanel";
-import { formatDistance, haversineDistanceKm } from "@/lib/haversine";
-import type { LocationType, WasteLocation } from "@/lib/types";
+import { AppIcon } from "@/components/ui/AppIcon";
+import { GlassPanel } from "@/components/ui/GlassPanel";
+import type { LocationType, WasteLocation } from "@/lib/data/types";
+import { formatDistance, haversineDistanceKm } from "@/lib/utils/haversine";
 
 const MapView = dynamic(() => import("./MapView"), {
   ssr: false,

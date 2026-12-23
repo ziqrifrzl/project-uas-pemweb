@@ -1,4 +1,4 @@
-import type { NavIconName } from "@/lib/navigation";
+import type { NavIconName } from "@/lib/config/navigation";
 
 type NavIconProps = {
   name: NavIconName;

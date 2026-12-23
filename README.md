@@ -6,12 +6,63 @@ Dibangun untuk tugas mata kuliah Pemrograman Mobile sebagai website.
 
 ## Fitur
 
-- **Beranda** — hero beranimasi dengan maskot, 4 kartu fitur, dan statistik singkat.
+- **Beranda** — hero video drone TPA sampah yang loop dengan overlay hijau gelap, 4 kartu fitur, dan statistik singkat.
 - **Edukasi** (`/edukasi`) — kartu fakta interaktif, filter artikel Organik/Anorganik/B3, detail artikel, dan kalkulator timbulan sampah.
 - **Peta** (`/peta`) — Leaflet + OpenStreetMap, filter tipe lokasi dan jenis sampah, geolocation dengan fallback Jakarta, urutan jarak Haversine, dan tombol rute Google Maps.
-- **Tanya Sirkula** (`/chat`) — chatbot pemilah sampah dengan pertanyaan cepat, riwayat di localStorage, indikator mengetik, dan tombol ulang saat error.
-- **Galeri** (`/galeri`) — 8 tutorial daur ulang, filter jenis sampah, pencarian, halaman langkah demi langkah, dan progres lokal per tutorial.
+- **Tanya Sirkula** (`/chat`) — chatbot pemilah sampah dengan pertanyaan cepat, riwayat tersimpan (lokal atau akun), indikator mengetik, dan tombol ulang saat error.
+- **Galeri** (`/galeri`) — 8 tutorial daur ulang, filter jenis sampah, pencarian, halaman langkah demi langkah, dan progres per tutorial (lokal atau akun).
+- **Akun** (`/masuk`, `/daftar`, `/akun`) — login email/password dengan Supabase Auth; progres tutorial dan riwayat chat ikut tersimpan ke akun.
 - **Tentang** (`/tentang`) — latar belakang, SDGs, dan rencana pengembangan selanjutnya.
+
+## Struktur Proyek
+
+File dikelompokkan berdasarkan perannya: halaman (`app`), tampilan (`components`), logika dan data (`lib`), hooks (`hooks`), dan aset (`public`).
+
+```text
+sirkula/
+├── app/                      # Routing & halaman (Next.js App Router)
+│   ├── layout.tsx            # Layout utama: Navbar, konten, Footer, metadata
+│   ├── page.tsx              # Halaman Beranda
+│   ├── error.tsx             # Halaman error global
+│   ├── not-found.tsx         # Halaman 404
+│   ├── globals.css           # Gaya global Tailwind
+│   ├── api/chat/route.ts     # Endpoint chatbot (LLM atau jawaban lokal)
+│   ├── edukasi/              # /edukasi dan /edukasi/[id]
+│   ├── peta/                 # /peta
+│   ├── chat/                 # /chat
+│   ├── galeri/               # /galeri dan /galeri/[id]
+│   ├── tentang/              # /tentang
+│   ├── masuk/                # /masuk
+│   ├── daftar/               # /daftar
+│   ├── akun/                 # /akun
+│   └── auth/callback/        # Callback konfirmasi email Supabase Auth
+├── components/
+│   ├── layout/               # Navbar, Footer, Brand
+│   ├── ui/                   # Komponen kecil reusable: AppIcon, GlassPanel, NavIcon, CategoryBadge
+│   ├── auth/                 # AuthProvider, AuthForm, AkunClient
+│   ├── home/                 # HeroSection
+│   ├── edukasi/              # EdukasiClient, WasteCalculator
+│   ├── peta/                 # PetaClient, MapView
+│   ├── chat/                 # ChatClient
+│   └── galeri/               # GaleriClient, TutorialDetail
+├── lib/
+│   ├── config/               # navigation.ts (daftar menu navigasi)
+│   ├── data/                 # index.ts (query data), seed-data.ts, supabase.ts, types.ts
+│   ├── supabase/             # client.ts & server.ts (Supabase Auth via @supabase/ssr)
+│   ├── chat/                 # chat-prompt.ts, local-chat.ts
+│   └── utils/                # calculator.ts, haversine.ts
+├── hooks/                    # use-local-storage-string.ts, use-tutorial-progress.ts, use-chat-history.ts
+├── public/                   # Aset statis: logo, maskot, gambar tutorial, video hero
+├── proxy.ts                  # Refresh sesi Supabase Auth (pengganti middleware di Next.js 16)
+├── supabase/                 # schema.sql dan seed.sql
+├── .env.example              # Contoh variabel environment
+├── next.config.ts            # Konfigurasi Next.js
+├── tsconfig.json             # Konfigurasi TypeScript (alias @/* ke root)
+├── eslint.config.mjs         # Konfigurasi ESLint
+└── package.json              # Dependensi dan script npm
+```
+
+Alur kerjanya: halaman di `app/` memanggil fungsi data di `lib/data/`, lalu menampilkan komponen dari `components/` sesuai fiturnya. Komponen kecil yang dipakai lintas fitur ada di `components/ui/`, sedangkan logika murni (kalkulator, jarak Haversine) ada di `lib/utils/`.
 
 ## Teknologi
 
@@ -73,7 +124,7 @@ Jangan pernah menaruh `service_role` key Supabase atau API key LLM di kode front
 
 ## Integrasi Supabase
 
-Jika `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_ANON_KEY` diisi, halaman Edukasi, Peta, dan Galeri otomatis membaca data dari Supabase. Jika belum diisi, aplikasi memakai data seed lokal di `lib/seed-data.ts`.
+Jika `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_ANON_KEY` diisi, halaman Edukasi, Peta, dan Galeri otomatis membaca data dari Supabase. Jika belum diisi, aplikasi memakai data seed lokal di `lib/data/seed-data.ts`.
 
 1. Buat project baru di [Supabase](https://supabase.com).
 2. Buka SQL Editor, lalu jalankan isi `supabase/schema.sql`.
@@ -81,7 +132,16 @@ Jika `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_ANON_KEY` diisi, halam
 4. Salin Project URL dan anon key ke `.env.local`.
 5. Restart development server.
 
-Skema memakai Row Level Security dengan satu policy `SELECT` untuk role `anon` pada tabel `locations`, `articles`, dan `tutorials`. Tidak ada policy insert, update, atau delete dari klien.
+Skema memakai Row Level Security dengan satu policy `SELECT` untuk role `anon` pada tabel `locations`, `articles`, dan `tutorials`. Untuk fitur akun, tabel `tutorial_progress` dan `chat_messages` hanya bisa diakses pemiliknya (role `authenticated`, `auth.uid() = user_id`).
+
+### Mengaktifkan Login
+
+1. Jalankan ulang `supabase/schema.sql` di SQL Editor Supabase (menambahkan tabel `tutorial_progress` dan `chat_messages`).
+2. Di dashboard Supabase, buka **Authentication → Providers → Email** dan pastikan aktif. Matikan **Confirm email** bila ingin langsung masuk setelah daftar (opsional untuk demo).
+3. Buka **Authentication → URL Configuration**, tambahkan `http://localhost:3000/auth/callback` (dan URL domain saat deploy) ke **Redirect URLs**.
+4. Isi `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_ANON_KEY` di `.env.local`, lalu restart server.
+
+Tanpa env Supabase, halaman `/masuk` dan `/akun` menampilkan pemberitahuan konfigurasi, dan progres tutorial serta riwayat chat tetap disimpan di `localStorage` seperti sebelumnya.
 
 ## Chatbot
 
@@ -101,7 +161,7 @@ dan mengembalikan `{ "reply": "..." }`. Riwayat dibatasi 10 pesan terakhir dan t
 
 - Semua 19 lokasi seed di area Jabodetabek memiliki `is_sample = true` dan ditandai "Data contoh" di antarmuka. Ganti dengan data riil sebelum demo.
 - Klaim statistik (misalnya 60% sampah rumah tangga tidak dipilah dari KLHK) ditandai sebagai klaim yang perlu diverifikasi sebelum ditampilkan sebagai fakta final.
-- Progres tutorial dan riwayat chat disimpan di `localStorage` browser, tanpa login.
+- Progres tutorial dan riwayat chat disimpan di `localStorage` browser saat belum login, lalu otomatis tersimpan ke akun Supabase setelah login.
 
 ## Deploy ke Vercel
 

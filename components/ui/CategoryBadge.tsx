@@ -1,4 +1,4 @@
-import type { ArticleCategory } from "@/lib/types";
+import type { ArticleCategory } from "@/lib/data/types";
 import { AppIcon, type AppIconName } from "./AppIcon";
 
 const CATEGORY_CONFIG: Record<

@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { AppIcon } from "@/components/AppIcon";
-import { GlassPanel } from "@/components/GlassPanel";
 import { HeroSection } from "@/components/home/HeroSection";
-import { NavIcon } from "@/components/NavIcon";
-import type { NavIconName } from "@/lib/navigation";
+import { AppIcon } from "@/components/ui/AppIcon";
+import { GlassPanel } from "@/components/ui/GlassPanel";
+import { NavIcon } from "@/components/ui/NavIcon";
+import type { NavIconName } from "@/lib/config/navigation";
 
 const FEATURES: {
   href: string;

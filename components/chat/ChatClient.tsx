@@ -1,24 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
-import { AppIcon } from "@/components/AppIcon";
-import { GlassPanel } from "@/components/GlassPanel";
-import type { ChatMessage } from "@/lib/types";
-import { useLocalStorageString } from "@/lib/use-local-storage-string";
+import { FormEvent, useEffect, useRef, useState } from "react";
+import { AppIcon } from "@/components/ui/AppIcon";
+import { GlassPanel } from "@/components/ui/GlassPanel";
+import { useChatHistory } from "@/hooks/use-chat-history";
+import type { ChatMessage } from "@/lib/data/types";
 
-const STORAGE_KEY = "sirkula-chat-history-v1";
 const MAX_INPUT_LENGTH = 500;
 const MAX_HISTORY = 10;
-const MAX_STORED_MESSAGES = 40;
-
-const GREETING: ChatMessage = {
-  role: "assistant",
-  content:
-    "Halo! Aku asisten Sirkula. Tanyakan jenis sampah yang ingin kamu pilah, nanti aku bantu jelaskan kategori dan langkah penanganannya.",
-};
-
-const INITIAL_STORAGE_VALUE = JSON.stringify([GREETING]);
 
 const QUICK_QUESTIONS = [
   "Kulit telur masuk sampah apa?",
@@ -26,34 +16,13 @@ const QUICK_QUESTIONS = [
   "Botol plastik perlu dicuci?",
 ];
 
-function parseMessages(raw: string): ChatMessage[] {
-  try {
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) {
-      return [GREETING];
-    }
-    const valid = parsed
-      .filter(
-        (item): item is ChatMessage =>
-          typeof item === "object" &&
-          item !== null &&
-          (item.role === "user" || item.role === "assistant") &&
-          typeof item.content === "string" &&
-          item.content.trim().length > 0
-      )
-      .slice(-MAX_STORED_MESSAGES);
-    return valid.length > 0 ? valid : [GREETING];
-  } catch {
-    return [GREETING];
-  }
-}
-
 export function ChatClient() {
-  const [messagesRaw, setMessagesRaw] = useLocalStorageString(
-    STORAGE_KEY,
-    INITIAL_STORAGE_VALUE
-  );
-  const messages = useMemo(() => parseMessages(messagesRaw), [messagesRaw]);
+  const {
+    messages,
+    appendMessage,
+    clearHistory: clearStoredHistory,
+    loading: historyLoading,
+  } = useChatHistory();
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -72,12 +41,6 @@ export function ChatClient() {
       behavior: reducedMotion ? "auto" : "smooth",
     });
   }, [messages, isLoading, error]);
-
-  const persistMessages = (nextMessages: ChatMessage[]) => {
-    setMessagesRaw(
-      JSON.stringify(nextMessages.slice(-MAX_STORED_MESSAGES))
-    );
-  };
 
   const requestReply = async (baseMessages: ChatMessage[]) => {
     setIsLoading(true);
@@ -99,10 +62,7 @@ export function ChatClient() {
         throw new Error(data?.error ?? "Respons tidak valid");
       }
 
-      persistMessages([
-        ...baseMessages,
-        { role: "assistant", content: data.reply },
-      ]);
+      appendMessage({ role: "assistant", content: data.reply });
     } catch {
       setError("Maaf, coba lagi sebentar");
     } finally {
@@ -112,14 +72,14 @@ export function ChatClient() {
 
   const sendMessage = (rawText: string) => {
     const text = rawText.trim().slice(0, MAX_INPUT_LENGTH);
-    if (!text || isLoading) {
+    if (!text || isLoading || historyLoading) {
       return;
     }
 
     const userMessage: ChatMessage = { role: "user", content: text };
     const nextMessages = [...messages, userMessage];
 
-    persistMessages(nextMessages);
+    appendMessage(userMessage);
     setInput("");
     void requestReply(nextMessages);
   };
@@ -141,10 +101,10 @@ export function ChatClient() {
   };
 
   const clearHistory = () => {
-    if (isLoading) {
+    if (isLoading || historyLoading) {
       return;
     }
-    persistMessages([GREETING]);
+    clearStoredHistory();
     setError(null);
     setInput("");
   };

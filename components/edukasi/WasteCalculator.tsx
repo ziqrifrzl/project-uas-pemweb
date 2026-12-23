@@ -1,13 +1,13 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { AppIcon } from "@/components/AppIcon";
+import { AppIcon } from "@/components/ui/AppIcon";
 import {
   calculateWaste,
   formatKg,
   validateCalculatorInput,
   type WasteEstimate,
-} from "@/lib/calculator";
+} from "@/lib/utils/calculator";
 
 export function WasteCalculator() {
   const [householdSize, setHouseholdSize] = useState("4");

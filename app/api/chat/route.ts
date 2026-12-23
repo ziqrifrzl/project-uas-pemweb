@@ -1,6 +1,6 @@
-import { SYSTEM_PROMPT } from "@/lib/chat-prompt";
-import { getLocalReply } from "@/lib/local-chat";
-import type { ChatMessage } from "@/lib/types";
+import { SYSTEM_PROMPT } from "@/lib/chat/chat-prompt";
+import { getLocalReply } from "@/lib/chat/local-chat";
+import type { ChatMessage } from "@/lib/data/types";
 
 const MAX_HISTORY = 10;
 const MAX_MESSAGE_LENGTH = 500;

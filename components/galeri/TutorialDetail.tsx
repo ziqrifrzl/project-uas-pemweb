@@ -2,53 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo } from "react";
-import { AppIcon } from "@/components/AppIcon";
-import { GlassPanel } from "@/components/GlassPanel";
-import type { Tutorial } from "@/lib/types";
-import { useLocalStorageString } from "@/lib/use-local-storage-string";
-
-const STORAGE_KEY = "sirkula-tutorial-progress-v1";
-
-type ProgressMap = Record<string, number[]>;
-
-function parseProgress(raw: string): ProgressMap {
-  try {
-    const parsed = JSON.parse(raw);
-    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
-      return {};
-    }
-    const result: ProgressMap = {};
-    Object.entries(parsed as Record<string, unknown>).forEach(([key, value]) => {
-      if (Array.isArray(value)) {
-        result[key] = value.filter((order): order is number =>
-          Number.isInteger(order)
-        );
-      }
-    });
-    return result;
-  } catch {
-    return {};
-  }
-}
+import { AppIcon } from "@/components/ui/AppIcon";
+import { GlassPanel } from "@/components/ui/GlassPanel";
+import { useTutorialProgress } from "@/hooks/use-tutorial-progress";
+import type { Tutorial } from "@/lib/data/types";
 
 export function TutorialDetail({ tutorial }: { tutorial: Tutorial }) {
-  const [progressRaw, setProgressRaw] = useLocalStorageString(STORAGE_KEY, "{}");
-  const progress = useMemo(() => parseProgress(progressRaw), [progressRaw]);
-  const completedSteps = progress[tutorial.id] ?? [];
-
-  const toggleStep = (order: number) => {
-    const nextSteps = completedSteps.includes(order)
-      ? completedSteps.filter((item) => item !== order)
-      : [...completedSteps, order];
-    const nextProgress = { ...progress, [tutorial.id]: nextSteps };
-    setProgressRaw(JSON.stringify(nextProgress));
-  };
-
-  const resetProgress = () => {
-    const nextProgress = { ...progress, [tutorial.id]: [] };
-    setProgressRaw(JSON.stringify(nextProgress));
-  };
+  const { completedSteps, toggleStep, resetProgress } = useTutorialProgress(
+    tutorial.id
+  );
 
   const sortedSteps = [...tutorial.steps].sort((a, b) => a.order - b.order);
   const isComplete =

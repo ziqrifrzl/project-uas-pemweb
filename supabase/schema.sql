@@ -62,3 +62,43 @@ create policy "sirkula_anon_select_tutorials"
 grant usage on schema public to anon;
 grant select on table locations, articles, tutorials to anon;
 revoke insert, update, delete on table locations, articles, tutorials from anon;
+
+-- Fitur akun (Supabase Auth): progres tutorial & riwayat chat milik pengguna.
+create table if not exists tutorial_progress (
+  user_id uuid not null references auth.users(id) on delete cascade,
+  tutorial_id text not null,
+  completed_steps int[] not null default '{}',
+  updated_at timestamptz not null default now(),
+  primary key (user_id, tutorial_id)
+);
+
+create table if not exists chat_messages (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  role text not null check (role in ('user', 'assistant')),
+  content text not null,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists chat_messages_user_created_idx
+  on chat_messages (user_id, created_at);
+
+alter table tutorial_progress enable row level security;
+alter table chat_messages enable row level security;
+
+drop policy if exists "sirkula_owner_tutorial_progress" on tutorial_progress;
+create policy "sirkula_owner_tutorial_progress"
+  on tutorial_progress for all
+  to authenticated
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
+drop policy if exists "sirkula_owner_chat_messages" on chat_messages;
+create policy "sirkula_owner_chat_messages"
+  on chat_messages for all
+  to authenticated
+  using (auth.uid() = user_id)
+  with check (auth.uid() = user_id);
+
+grant select, insert, update, delete on table tutorial_progress, chat_messages to authenticated;
+revoke all on table tutorial_progress, chat_messages from anon;

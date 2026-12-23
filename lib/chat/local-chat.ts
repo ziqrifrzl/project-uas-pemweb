@@ -1,4 +1,4 @@
-import type { ChatMessage } from "./types";
+import type { ChatMessage } from "@/lib/data/types";
 
 const WASTE_KEYWORDS = [
   "sampah",

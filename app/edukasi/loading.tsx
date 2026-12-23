@@ -1,4 +1,4 @@
-import { GlassPanel } from "@/components/GlassPanel";
+import { GlassPanel } from "@/components/ui/GlassPanel";
 
 export default function EdukasiLoading() {
   return (
