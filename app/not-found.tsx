@@ -1,11 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SiteFrame } from "@/components/layout/SiteFrame";
 import { AppIcon } from "@/components/ui/AppIcon";
 import { GlassPanel } from "@/components/ui/GlassPanel";
 
 export default function NotFound() {
   return (
-    <div className="page-container flex min-h-[70vh] items-center py-10">
+    <SiteFrame>
+      <div className="page-container flex min-h-[70vh] items-center py-10">
       <GlassPanel className="mx-auto w-full max-w-xl p-6 text-center sm:p-10">
         <Image
           src="/mascot/rubah-bingung.svg"
@@ -40,6 +42,7 @@ export default function NotFound() {
           </Link>
         </div>
       </GlassPanel>
-    </div>
+      </div>
+    </SiteFrame>
   );
 }

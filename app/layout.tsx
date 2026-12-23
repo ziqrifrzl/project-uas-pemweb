@@ -3,7 +3,6 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { AuthProvider } from "@/components/auth/AuthProvider";
-import { AppFrame } from "@/components/layout/AppFrame";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta-sans",
@@ -33,9 +32,7 @@ export default function RootLayout({
         <a href="#konten" className="skip-link">
           Lewati ke konten utama
         </a>
-        <AuthProvider>
-          <AppFrame>{children}</AppFrame>
-        </AuthProvider>
+        <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
   );
