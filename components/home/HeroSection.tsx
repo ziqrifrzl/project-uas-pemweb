@@ -67,7 +67,7 @@ export function HeroSection() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto flex min-h-[600px] w-full max-w-6xl flex-col items-center justify-center px-4 pb-20 pt-14 text-center sm:min-h-[660px] sm:px-6 sm:pb-24 sm:pt-16 lg:min-h-[720px] lg:pb-28">
+      <div className="relative z-10 mx-auto flex min-h-[calc(100svh_-_4rem)] w-full max-w-6xl flex-col items-center justify-center px-4 pb-20 pt-14 text-center sm:min-h-[660px] sm:px-6 sm:pb-24 sm:pt-16 lg:min-h-[720px] lg:pb-28">
         <h1 className="max-w-5xl font-sans text-4xl font-semibold leading-[1.07] tracking-[-0.035em] text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.35)] sm:text-5xl lg:text-6xl">
           Pilah sampah dengan <span className="text-fox">yakin</span>, salurkan
           ke tempat yang tepat.
